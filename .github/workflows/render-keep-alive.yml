@@ -1,0 +1,16 @@
+name: Render Keep-Alive
+
+on:
+  workflow_dispatch: # manually start it from GitHub Actions tab
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 480 # 8 hours
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install axios
+      - run: node ping.js
